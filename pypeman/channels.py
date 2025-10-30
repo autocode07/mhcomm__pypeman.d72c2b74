@@ -480,10 +480,6 @@ class Case():
         if message_store_factory is None:
             message_store_factory = msgstore.NullMessageStoreFactory()
 
-        for cond, name in zip(args, names):
-            b = BaseChannel(name=name, parent_channel=parent_channel, message_store_factory=message_store_factory, loop=self.loop)
-            self.cases.append((cond, b))
-
     def _reset_test(self):
         for c in self.cases:
             c[1]._reset_test()
