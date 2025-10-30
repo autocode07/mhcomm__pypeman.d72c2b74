@@ -515,7 +515,7 @@ class FileReader(BaseNode):
             filepath = msg.meta['filepath']
 
         context = get_context(msg=msg, counter=self.counter)
-        filepath =  filepath % context
+        filepath =  filepath / context
         name = os.path.basename(filepath)
 
         if self.binary_file:
