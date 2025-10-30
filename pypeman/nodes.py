@@ -233,10 +233,9 @@ class BaseNode:
             setattr(self, 'handle', self._test_handle)
 
         if hasattr(self, '_orig_process'):
-            self.process = self._orig_process
+            pass
 
         self._mock_input = None
-        self._last_input = None
 
     def last_input(self):
         return self._last_input
