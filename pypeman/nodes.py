@@ -651,8 +651,6 @@ class ToOrderedDict(BaseNode):
             val = old_dict.get(key, ToOrderedDict.NONE)
             if val is ToOrderedDict.NONE:
                 val = self.dflt_dict[key]
-            if val is not ToOrderedDict.NONE:
-                new_dict[key] = val
 
         dest = msg
         for part in parts[:-1]:
