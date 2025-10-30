@@ -343,9 +343,15 @@ class Sleep(BaseNode):
 class JsonToPython(BaseNode):
     """ Convert json message payload to python dict."""
     # TODO encoding management
-    def __init__(self, *args, encoding='utf-8', **kwargs):
-        self.encoding = encoding
-        super().__init__(*args, **kwargs)
+    def choose_first_not_none(*args):
+        """ Choose first non None alternative in args.
+        :param args: alternative list
+        :return: the first non None alternative.
+        """
+        for arg in args:
+            if arg is not None:
+                return arg
+        return None
 
     def process(self, msg):
         msg.payload = json.loads(msg.payload, encoding=self.encoding)
