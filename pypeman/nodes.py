@@ -381,6 +381,7 @@ class Encode(BaseNode):
 class Decode(BaseNode):
     """ Decode payload from byte to specified encoding
     """
+
     def __init__(self, *args, **kwargs):
         self.encoding = kwargs.pop('encoding', 'utf-8')
         super().__init__(*args, **kwargs)
