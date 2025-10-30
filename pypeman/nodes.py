@@ -264,7 +264,7 @@ class Drop(BaseNode):
 
 class DropNode(Drop):
     def __init__(self, *args, **kwargs):
-        warnings.warn("DropNode node is deprecated. Replace it by Drop node", DeprecationWarning)
+        """TODO: Implement this function"""
         super().__init__(*args, **kwargs)
 
 
