@@ -631,8 +631,6 @@ class ToOrderedDict(BaseNode):
             self.dflt_dict[key] = defaults.get(key, ToOrderedDict.NONE)
         path = kwargs.pop('path', None)
         self.path = 'payload'
-        if path:
-            self.path += '.' + path
         super().__init__(*args, **kwargs)
 
     def process(self, msg):
